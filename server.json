@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.htsapi/mcp",
+  "title": "htsapi.dev",
+  "description": "HTS with its legal notes, 222,000+ CBP rulings with status, what they quote on a heading. Keyless.",
+  "repository": {
+    "url": "https://github.com/rozetyp/htsapi-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://htsapi.dev/developer-guide",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://htsapi.dev/mcp",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "Optional. Without a key the seven read tools run 50 calls a day per IP. A key (from https://htsapi.dev) adds classify_product, our classifier as a second opinion, at 1 credit a call.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

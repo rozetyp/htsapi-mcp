@@ -1,0 +1,55 @@
+{
+  "name": "htsapi-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for US tariff classification sources: the HTS with its legal notes, CBP rulings with their status, what rulings quote on a heading, and what importers paid (Census). Stdio bridge to the hosted server at https://htsapi.dev/mcp.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "htsapi-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prepare": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "hts",
+    "harmonized-tariff-schedule",
+    "tariff-classification",
+    "customs",
+    "cbp",
+    "cbp-rulings",
+    "cross-rulings",
+    "import",
+    "trade-compliance",
+    "usitc"
+  ],
+  "author": "htsapi.dev",
+  "license": "MIT",
+  "homepage": "https://htsapi.dev/developer-guide",
+  "bugs": {
+    "url": "https://github.com/rozetyp/htsapi-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rozetyp/htsapi-mcp.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
