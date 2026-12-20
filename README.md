@@ -7,7 +7,7 @@
 Give your AI agent what a customs classifier reads when it picks a US tariff code:
 
 - the **Harmonized Tariff Schedule** (USITC) one level at a time, with its section and chapter notes and the General Rules of Interpretation;
-- **over 222,000 CBP rulings** (CROSS) in full text, each with its status: revoked or modified, by which ruling, and where the goods went;
+- **over 222,500 CBP rulings, more than 99.9% of CBP's CROSS database**, in full text, each with its status: revoked or modified, by which ruling, and where the goods went;
 - **what CBP's rulings quote and decide on a heading**: the Explanatory Note passages and legal notes CBP relied on, grouped across rulings, with what each ruling concluded;
 - **what importers paid** on a code from a country in the latest 3 months of US Census data.
 

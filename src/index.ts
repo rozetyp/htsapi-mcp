@@ -24,7 +24,7 @@ import {
   ListToolsRequestSchema,
 } from '@modelcontextprotocol/sdk/types.js';
 
-const VERSION = '1.0.0';
+const VERSION = '1.0.1';
 const URL_ = process.env.HTSAPI_URL || 'https://htsapi.dev/mcp';
 const KEY = process.env.HTSAPI_KEY?.trim();
 
