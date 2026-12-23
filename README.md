@@ -87,7 +87,7 @@ Also a page, no agent needed: [htsapi.dev/duty-calculator](https://htsapi.dev/du
 
 - It gives one total only when nothing it was not told could change it. Otherwise it asks, or says the goods are not covered (drones, polysilicon, goods of Russia, and a few more).
 - The rules come from one release of the tariff schedule, and each answer states the entry dates they hold for. Other dates are refused.
-- Checked on 600 code and country pairs against what importers paid in October 2026: one total for 341 of them, 2 of those did not match. Some rules were fixed after seeing these results.
+- Checked on 600 code and country pairs against what importers paid in October 2026: one total for 340 of them, 2 of those did not match. Some rules were fixed after seeing these results.
 
 ## Limits and price
 
