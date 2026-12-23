@@ -9,13 +9,15 @@ Give your AI agent what a customs classifier reads when it picks a US tariff cod
 - the **Harmonized Tariff Schedule** (USITC) one level at a time, with its section and chapter notes and the General Rules of Interpretation;
 - **over 222,500 CBP rulings, more than 99.9% of CBP's CROSS database**, in full text, each with its status: revoked or modified, by which ruling, and where the goods went;
 - **what CBP's rulings quote and decide on a heading**: the Explanatory Note passages and legal notes CBP relied on, grouped across rulings, with what each ruling concluded;
-- **what importers paid** on a code from a country in the latest 3 months of US Census data.
+- **what importers paid** on a code from a country in the latest 3 months of US Census data;
+- **the total duty on an entry today**: the base rate plus Section 301, 232 and the other Chapter 99 duties in force, each with its heading.
 
 Your agent classifies; the importer decides. Everything is guidance from public sources, not legal advice or a binding ruling. Why sources rather than a code from us: [htsapi.dev/method](https://htsapi.dev/method).
 
 ## What you can ask
 
 - *"What HTS code fits a stainless steel vacuum bottle made in China, and what did importers actually pay on it?"*
+- *"What is the total duty today on cotton T-shirts from Vietnam, 6109.10.00.12, on a $5,000 shipment?"*
 - *"Has CBP ruled on silicone baking mats? Are those rulings still in force?"*
 - *"What do CBP's rulings say separates heading 9021 from 6406 for shoe insoles?"*
 - *"Read ruling N046655 and tell me whether anything revoked or modified it."*
@@ -72,20 +74,29 @@ This repository is a stdio server that forwards to the hosted one. It has no dat
 | `rulings_under_code` | Every ruling under a code, and the rulings CBP revoked off it with where the goods went. |
 | `get_ruling` | One ruling: full text, codes, status, what revoked or modified it, and what it cites. |
 | `importers_paid` | What importers from a country paid on a code in the latest 3 Census months: history, not the duty owed. |
+| `calculate_duty` | Total duty on an entry today, layer by layer. When a fact about the goods decides (metal content, a vehicle part, an exclusion), it returns the question and the total for each answer. |
 | `classify_product` | Our own classifier's suggestion, a second opinion. Needs a key; 1 credit. |
 
 Prompt `classification_file`: the method and the eight sections of a broker's classification file. The server's instructions walk an agent through the method: facts, GRI 1 with the notes, GRIs 2 to 6, a check against rulings and their status, then the report.
 
 How well it works, measured on 54 CBP cases with each case's own ruling hidden: [htsapi.dev/classification-accuracy](https://htsapi.dev/classification-accuracy).
 
+## Total duty
+
+Also a page, no agent needed: [htsapi.dev/duty-calculator](https://htsapi.dev/duty-calculator).
+
+- It gives one total only when nothing it was not told could change it. Otherwise it asks, or says the goods are not covered (drones, polysilicon, goods of Russia, and a few more).
+- The rules come from one release of the tariff schedule, and each answer states the entry dates they hold for. Other dates are refused.
+- Checked on 600 code and country pairs against what importers paid in October 2026: one total for 341 of them, 2 of those did not match. Some rules were fixed after seeing these results.
+
 ## Limits and price
 
-- No key: the seven read tools, 50 calls a day per IP, 10 a minute.
+- No key: the eight read tools, 50 calls a day per IP, 10 a minute.
 - Prices, and what a key adds: [htsapi.dev](https://htsapi.dev).
 
 ## Not covered
 
-The duty owed on a shipment, anti-dumping and countervailing duties, other agencies' rules, court opinions, and the full text of the WCO Explanatory Notes (only the passages CBP quotes in its rulings). Counts, freshness and what is missing: [htsapi.dev/corpus](https://htsapi.dev/corpus).
+Anti-dumping and countervailing duties, excise taxes and customs fees, other agencies' rules, court opinions, and the full text of the WCO Explanatory Notes (only the passages CBP quotes in its rulings). Counts, freshness and what is missing: [htsapi.dev/corpus](https://htsapi.dev/corpus).
 
 ## Also
 

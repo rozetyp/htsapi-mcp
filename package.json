@@ -1,6 +1,6 @@
 {
   "name": "htsapi-mcp",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "MCP server for US tariff classification sources: the HTS with its legal notes, CBP rulings with their status, what rulings quote on a heading, and what importers paid (Census). Stdio bridge to the hosted server at https://htsapi.dev/mcp.",
   "type": "module",
   "main": "dist/index.js",
