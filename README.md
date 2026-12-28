@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![MCP](https://img.shields.io/badge/Model_Context_Protocol-server-8A2BE2)](https://modelcontextprotocol.io)
-[![No key required](https://img.shields.io/badge/auth-none%20(keyless)-brightgreen)](https://htsapi.dev/developer-guide)
+[![No key to read](https://img.shields.io/badge/read%20tools-no%20key%20needed-brightgreen)](https://htsapi.dev/developer-guide)
 
 Give your AI agent what a customs classifier reads when it picks a US tariff code:
 
